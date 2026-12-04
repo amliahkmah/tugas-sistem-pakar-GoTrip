@@ -1,0 +1,16 @@
+{
+  "name": "gotrip",
+  "version": "2.0.0",
+  "description": "Aplikasi rekomendasi wisata Indonesia untuk budget mahasiswa menggunakan Forward Chaining",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "node app/main.js",
+    "web": "node app/server.js",
+    "test": "node tests/run_tests.js"
+  },
+  "author": "Hikmah Amalia (241011402045)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

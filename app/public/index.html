@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoTrip — Rekomendasi Wisata Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" aria-label="GoTrip Beranda">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GoTrip</strong>
+          <small>Travel Smarter</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#pilih-sebab" class="active">Telusuri</a>
+        <a href="#destinasi">Destinasi</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btnMobileMenu" class="icon-btn mobile-only" type="button" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <a href="#pilih-sebab">Telusuri</a>
+      <a href="#destinasi">Destinasi</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+      <div class="hero-media">
+        <img src="/assets/hero-travel.jpg" alt="Pemandangan pesisir wisata cerah" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span>WISATA INDONESIA &middot; BUDGET MAHASISWA</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h1>Jelajah Lebih,<br />Liburan Lebih Tepat</h1>
+          <p>
+            Pilih preferensi dan anggaranmu, lalu temukan jenis wisata, akomodasi, serta destinasi Indonesia yang
+            paling pas untuk perjalananmu.
+          </p>
+          <a href="#pilih-sebab" class="btn-pill btn-dark">
+            <span>Cari Solusi Perjalanan</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-COLUMN SUMMARY STRIP -->
+    <section class="container trust-strip" aria-label="Ringkasan Pengetahuan">
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28">
+            <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 id="statSebabCount">16 Preferensi</h3>
+        <p>Dalam 5 Kategori</p>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28">
+            <path d="M12 3 4 7v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z" />
+            <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 id="statRulesCount">30 Panduan</h3>
+        <p>Terstruktur &amp; Jelas</p>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28">
+            <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+            <path d="m3 13 9 5 9-5M3 18l9 5 9-5" />
+          </svg>
+        </div>
+        <h3>3 Langkah</h3>
+        <p>Penyusunan Rute</p>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28">
+            <path d="m12 3 2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.3l6-.9L12 3Z" />
+          </svg>
+        </div>
+        <h3 id="statRecsCount">13 Kategori</h3>
+        <p>Wisata Indonesia</p>
+      </div>
+    </section>
+
+    <!-- LEMBAR PILIHAN PREFERENSI -->
+    <section id="pilih-sebab" class="container worksheet-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Preferensi Perjalanan</span>
+          <h2>Sesuaikan Rencana Liburanmu</h2>
+        </div>
+        <div id="quickPresetsWrap" class="testcase-buttons" aria-label="Contoh profil perjalanan"></div>
+      </div>
+
+      <div class="worksheet-grid">
+        <div id="sebabGroups" class="accordion-stack">
+          <p class="muted">Memuat pilihan perjalanan...</p>
+        </div>
+
+        <aside class="panel-card summary-card" aria-label="Ringkasan Pilihan">
+          <div class="summary-head">
+            <span class="section-tag">Ringkasan Pilihan</span>
+            <strong id="selectedCounter" class="counter-pill">0 preferensi dipilih</strong>
+          </div>
+          <p class="muted">
+            Pilih satu opsi pada Dana, Waktu, dan Teman, serta minimal satu pada Minat. Kondisi Fisik bersifat opsional.
+          </p>
+          <div id="selectedChips" class="chips-wrap summary-chips">
+            <span class="muted">Belum ada preferensi yang dipilih.</span>
+          </div>
+          <div class="summary-actions">
+            <button id="btnSubmitSebab" type="button" class="btn-pill btn-dark btn-full">
+              <span>Lihat Solusi Perjalanan</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button id="btnClearSebab" type="button" class="btn-text-reset">Kosongkan pilihan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HASIL & SOLUSI PERJALANAN -->
+    <section id="hasil" class="container results-section" aria-live="polite">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Solusi Perjalanan</span>
+          <h2>Rekomendasi untuk Kamu</h2>
+        </div>
+        <div id="resultStatusBadge" class="status-badge">Siap Mencari</div>
+      </div>
+
+      <div class="results-grid">
+        <div id="recommendationStack" class="recommendation-stack">
+          <article class="panel-card">
+            <p class="muted">Pilih preferensi di atas lalu tekan <strong>Lihat Solusi Perjalanan</strong>.</p>
+          </article>
+        </div>
+
+        <article id="traceCard" class="panel-card trace-card">
+          <div class="trace-header">
+            <h3>Dasar Rekomendasi</h3>
+            <span id="traceSummaryCount" class="trace-count">0 pertimbangan cocok</span>
+          </div>
+          <div id="selectedFactsChips" class="chip-group"></div>
+          <div id="derivedFactsChips" class="chip-group"></div>
+          <div id="unusedSebabChips" class="chip-group"></div>
+          <div id="firedRulesList" class="fired-rules-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DESTINASI POPULER -->
+    <section id="destinasi" class="container destinations-section">
+      <div class="destinations-intro">
+        <h2>Destinasi<br />Populer</h2>
+        <p>
+          Klik salah satu gaya perjalanan favorit berikut untuk langsung melihat solusi dan rekomendasinya.
+        </p>
+        <button id="btnAllCategories" type="button" class="btn-pill btn-dark">
+          <span>Lihat Semua Kategori</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <div class="destination-cards">
+        <button type="button" class="dest-card" data-sebab='["S02","S05","S08","S11"]'>
+          <img src="/assets/dest-alam.jpg" alt="Ekowisata pegunungan Indonesia" />
+          <div class="dest-overlay">
+            <div class="dest-title">
+              <span aria-hidden="true">&#x1F4CD;</span>
+              <strong>Ekowisata Alam</strong>
+            </div>
+            <span>Ciwidey &amp; Bromo</span>
+          </div>
+        </button>
+
+        <button type="button" class="dest-card" data-sebab='["S03","S04","S08","S12"]'>
+          <img src="/assets/dest-kota.jpg" alt="Kafe dan jalan kota yang hangat" />
+          <div class="dest-overlay">
+            <div class="dest-title">
+              <span aria-hidden="true">&#x1F4CD;</span>
+              <strong>Staycation &amp; Kuliner</strong>
+            </div>
+            <span>Bandung &amp; Jakarta</span>
+          </div>
+        </button>
+
+        <button type="button" class="dest-card" data-sebab='["S02","S06","S07","S13"]'>
+          <img src="/assets/dest-budaya.jpg" alt="Candi warisan budaya Nusantara" />
+          <div class="dest-overlay">
+            <div class="dest-title">
+              <span aria-hidden="true">&#x1F4CD;</span>
+              <strong>Warisan Budaya</strong>
+            </div>
+            <span>Yogyakarta &amp; Jawa Tengah</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- KATALOG SEMUA KATEGORI -->
+    <section id="allCategoriesPanel" class="container hidden">
+      <div class="panel-card categories-drawer">
+        <div class="drawer-head">
+          <div>
+            <span class="section-tag">Katalog Rekomendasi</span>
+            <h3 id="allCategoriesTitle">Semua Kategori Wisata</h3>
+          </div>
+          <button id="btnCloseCategories" type="button" class="btn-outline">Tutup</button>
+        </div>
+        <div id="allCategoriesGrid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- INSPIRASI SKENARIO -->
+    <section class="container blog-section">
+      <div class="blog-head">
+        <div>
+          <h2>Inspirasi Perjalanan</h2>
+          <p>Klik salah satu inspirasi di bawah untuk langsung melihat solusi perjalanannya.</p>
+        </div>
+        <button id="btnRunAllScenarios" type="button" class="text-link-btn">
+          <span>Cek Semua Paket</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <div id="allScenariosBanner" class="scenarios-summary hidden"></div>
+
+      <div class="blog-grid">
+        <button type="button" class="blog-card" data-sebab='["S02","S05","S08","S14"]'>
+          <div class="blog-thumb">
+            <img src="/assets/blog-resort.jpg" alt="Resor bungalow di atas perairan jernih" />
+          </div>
+          <span class="blog-tag">Menenangkan Diri</span>
+          <h3>Retreat Tenang di Vila &amp; Pemandian Air Panas</h3>
+        </button>
+
+        <button type="button" class="blog-card" data-sebab='["S01","S06","S07","S11","S15"]'>
+          <div class="blog-thumb">
+            <img src="/assets/blog-lake.jpg" alt="Danau pegunungan dan hutan pinus" />
+          </div>
+          <span class="blog-tag">Petualangan Mahasiswa</span>
+          <h3>Backpacking Alam Terbuka Berbiaya Hemat</h3>
+        </button>
+
+        <button type="button" class="blog-card" data-sebab='["S01","S04","S09","S12"]'>
+          <div class="blog-thumb">
+            <img src="/assets/blog-street.jpg" alt="Lorong kota bersejarah dengan kafe" />
+          </div>
+          <span class="blog-tag">Kuliner Kota</span>
+          <h3>Wisata Kuliner Kaki Lima &amp; Sudut Kota</h3>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tentang" class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GoTrip</strong>
+          <small>Wisata Indonesia</small>
+        </span>
+      </div>
+
+      <p class="footer-meta">
+        &copy; GoTrip &middot; Solusi Perjalanan Indonesia &middot; <strong>Hikmah Amalia</strong>
+      </p>
+
+      <div class="footer-links">
+        <span>UNWTO &amp; Kemenparekraf RI</span>
+        <a href="#beranda">Kembali ke Atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
