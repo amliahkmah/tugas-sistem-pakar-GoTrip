@@ -262,7 +262,10 @@
       .join('');
   }
 
-  async function runInference(sebabIds, shouldScroll = false) {
+  async function evaluateSebab(sebabIds) {
+    if (window.GoTripEngine && typeof window.GoTripEngine.runForwardChaining === 'function') {
+      return window.GoTripEngine.runForwardChaining(sebabIds, state.kb);
+    }
     const res = await fetch('/api/infer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -270,6 +273,11 @@
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Gagal menelusuri rekomendasi.');
+    return data;
+  }
+
+  async function runInference(sebabIds, shouldScroll = false) {
+    const data = await evaluateSebab(sebabIds);
     renderResult(data);
     if (shouldScroll) {
       document.getElementById('hasil').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -355,12 +363,7 @@
     els.btnRunAllScenarios.addEventListener('click', async () => {
       let passed = 0;
       for (const tc of state.testCases) {
-        const res = await fetch('/api/infer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sebab: tc.sebab }),
-        });
-        const actual = await res.json();
+        const actual = await evaluateSebab(tc.sebab);
         const recIds = actual.recommendations.map((r) => r.id);
         const ruleIds = actual.firedRules.map((r) => r.ruleId);
         if (
@@ -379,7 +382,11 @@
   }
 
   async function init() {
-    const [kbRes, tcRes] = await Promise.all([fetch('/api/knowledge-base'), fetch('/api/test-cases')]);
+    const isStaticMode = Boolean(window.GoTripEngine);
+    const [kbRes, tcRes] = await Promise.all([
+      fetch(isStaticMode ? 'data/rules.json' : '/api/knowledge-base'),
+      fetch(isStaticMode ? 'data/test_cases.json' : '/api/test-cases'),
+    ]);
     state.kb = await kbRes.json();
     state.testCases = await tcRes.json();
 
