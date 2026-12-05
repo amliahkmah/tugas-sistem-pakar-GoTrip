@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "appName": "GoTrip",
+    "subtitle": "Rekomendasi Wisata Indonesia untuk Budget Mahasiswa",
+    "version": "2.0.0",
+    "method": "Forward Chaining bertingkat",
+    "author": "Hikmah Amalia",
+    "nim": "241011402045",
+    "references": [
+      "Kementerian Pariwisata dan Ekonomi Kreatif RI — Klasifikasi Daya Tarik Wisata (Alam, Budaya, Buatan/Kota, dan Minat Khusus)",
+      "UNWTO (United Nations World Tourism Organization) — Tourism Product Development & Tourist Typology Guidelines"
+    ]
+  },
+  "messages": {
+    "insufficient": {
+      "title": "Informasi belum cukup",
+      "body": "Pilihanmu belum lengkap untuk menyusun rekomendasi perjalanan. Lengkapi kategori wajib di bawah ini, lalu coba lagi."
+    },
+    "conflict": {
+      "title": "Ada pilihan yang bertentangan",
+      "body": "Beberapa pilihanmu kurang cocok jika digabungkan bersamaan. Sesuaikan salah satu pilihanmu, lalu coba lagi."
+    },
+    "exclusive": "Kategori {group} hanya boleh satu pilihan."
+  },
+  "groups": [
+    { "key": "dana", "label": "Dana", "exclusive": true, "required": true, "hint": "Pilih satu rentang uang saku agar gaya biaya perjalanan bisa ditentukan." },
+    { "key": "waktu", "label": "Waktu", "exclusive": true, "required": true, "hint": "Pilih berapa lama waktu yang kamu punya agar jangkauan rute bisa ditentukan." },
+    { "key": "teman", "label": "Teman Perjalanan", "exclusive": true, "required": true, "hint": "Pilih siapa yang pergi bersamamu agar saran lebih sesuai rombongan." },
+    { "key": "minat", "label": "Minat", "exclusive": false, "required": true, "hint": "Centang minimal satu minat; boleh lebih dari satu." },
+    { "key": "fisik", "label": "Kondisi Fisik", "exclusive": true, "required": false, "hint": "Opsional: pilih bila kamu ingin hasil yang lebih dipertajam." }
+  ],
+  "sebab": [
+    { "id": "S01", "group": "dana", "label": "Uang saku terbatas (di bawah Rp300.000)" },
+    { "id": "S02", "group": "dana", "label": "Uang saku cukup (Rp300.000 – Rp800.000)" },
+    { "id": "S03", "group": "dana", "label": "Uang saku longgar (di atas Rp800.000)" },
+    { "id": "S04", "group": "waktu", "label": "Hanya punya akhir pekan (1–2 hari)" },
+    { "id": "S05", "group": "waktu", "label": "Punya waktu 3–4 hari" },
+    { "id": "S06", "group": "waktu", "label": "Punya waktu 5 hari atau lebih" },
+    { "id": "S07", "group": "teman", "label": "Pergi sendirian" },
+    { "id": "S08", "group": "teman", "label": "Pergi berdua dengan pasangan" },
+    { "id": "S09", "group": "teman", "label": "Pergi bersama rombongan teman" },
+    { "id": "S10", "group": "teman", "label": "Membawa keluarga (anak, orang tua, atau lansia)" },
+    { "id": "S11", "group": "minat", "label": "Ingin alam dan petualangan" },
+    { "id": "S12", "group": "minat", "label": "Ingin kuliner dan jalan-jalan kota" },
+    { "id": "S13", "group": "minat", "label": "Ingin belajar sejarah dan budaya" },
+    { "id": "S14", "group": "minat", "label": "Butuh menenangkan diri dan istirahat" },
+    { "id": "S15", "group": "fisik", "label": "Siap jalan jauh dan aktivitas berat" },
+    { "id": "S16", "group": "fisik", "label": "Hanya mau aktivitas ringan" }
+  ],
+  "facts": [
+    { "id": "F01", "label": "Gaya biaya ekonomis" },
+    { "id": "F02", "label": "Gaya biaya seimbang" },
+    { "id": "F03", "label": "Gaya biaya premium" },
+    { "id": "F04", "label": "Jangkauan rute dekat" },
+    { "id": "F05", "label": "Jangkauan rute luas" },
+    { "id": "F06", "label": "Rombongan mandiri" },
+    { "id": "F07", "label": "Rombongan privat" },
+    { "id": "F08", "label": "Rombongan sosial" },
+    { "id": "F09", "label": "Rombongan keluarga" },
+    { "id": "F10", "label": "Ritme menantang" },
+    { "id": "F11", "label": "Ritme ringan" },
+    { "id": "F12", "label": "Fasilitas nyaman terjangkau" },
+    { "id": "F13", "label": "Rute fleksibel" }
+  ],
+  "conflicts": [
+    { "a": "S10", "b": "S15", "message": "Membawa keluarga, anak, atau lansia tidak cocok dengan aktivitas berat. Pilih aktivitas ringan atau kosongkan kondisi fisik." },
+    { "a": "S14", "b": "S15", "message": "Ingin menenangkan diri bertentangan dengan aktivitas berat. Pilih aktivitas ringan atau kosongkan kondisi fisik." }
+  ],
+  "recommendations": {
+    "REC_ALAM_KELUARGA": {
+      "id": "REC_ALAM_KELUARGA",
+      "title": "Wisata Alam Santai Ramah Keluarga",
+      "description": "Perjalanan alam domestik dengan akses jalan yang baik, fasilitas umum lengkap, dan jalur landai sehingga aman untuk anak-anak maupun lansia.",
+      "accommodation": "Vila keluarga patungan, penginapan syariah, atau hotel ramah keluarga dekat kawasan agrowisata.",
+      "transport": "Mobil pribadi, kereta lokal/ekonomi AC, atau sewa mobil harian bersama rombongan.",
+      "destinations": [
+        "Kebun Raya Bogor & Kawasan Agrowisata Puncak / Lembang (Jawa Barat)",
+        "Taman Bunga Selecta & Wisata Petik Apel Batu (Malang, Jawa Timur)",
+        "Pantai Landai Berfasilitas Lengkap (Pangandaran / Anyer / Sanur)"
+      ],
+      "supersedes": ["REC_ALAM_SINGKAT_HEMAT", "REC_ALAM_SANTAI_HEMAT", "REC_EKOWISATA_NYAMAN"]
+    },
+    "REC_BACKPACKING_ALAM": {
+      "id": "REC_BACKPACKING_ALAM",
+      "title": "Backpacking & Petualangan Alam Terbuka",
+      "description": "Eksplorasi alam Indonesia yang menantang dengan biaya ala mahasiswa, mengandalkan transportasi umum ekonomis dan perlengkapan berkemah.",
+      "accommodation": "Camping ground, basecamp pendakian, homestay warga, atau hostel backpacker (Rp50rb–Rp120rb/malam).",
+      "transport": "Kereta api kelas ekonomi (Matarmaja/Serayu/Kahuripan), bus AKAP, atau angkot/ojek patungan.",
+      "destinations": [
+        "Pendakian Gunung Ramah Pemula (Gunung Prau Dieng / Papandayan Garut)",
+        "Camping Pantai & Pulau Hemat (Kepulauan Seribu / Karimunjawa via Jepara)",
+        "Kawasan Bromo–Tengger via Malang dengan Sistem Open Trip / Patungan"
+      ],
+      "supersedes": ["REC_ALAM_SANTAI_HEMAT"]
+    },
+    "REC_ALAM_SINGKAT_HEMAT": {
+      "id": "REC_ALAM_SINGKAT_HEMAT",
+      "title": "Eksplorasi Alam Dekat Kota (One-Day / Short Nature Trip)",
+      "description": "Wisata alam singkat akhir pekan dengan budget mahasiswa (< Rp300.000) tanpa perlu mengambil cuti atau perjalanan lintas provinsi jauh.",
+      "accommodation": "Pulang-pergi (tanpa menginap) atau losmen/tenda sewa 1 malam di sekitar lokasi.",
+      "transport": "Sepeda motor pribadi, KRL Commuter Line, atau transportasi publik lokal.",
+      "destinations": [
+        "Hutan Pinus Mangunan / Bukit Panguk (Yogyakarta) atau Tebing Keraton (Bandung)",
+        "Curug/Air Terjun Akses Mudah (Sentul Bogor / Coban Rondo Malang)",
+        "Wisata Mangrove & Pantai Terdekat (PIK / Pantai Gunungkidul)"
+      ]
+    },
+    "REC_ALAM_SANTAI_HEMAT": {
+      "id": "REC_ALAM_SANTAI_HEMAT",
+      "title": "Jelajah Alam Ekonomis Ritme Santai",
+      "description": "Perjalanan alam domestik multi-hari berbiaya hemat mahasiswa dengan tempo santai tanpa jalur pendakian ekstrem.",
+      "accommodation": "Homestay desa wisata atau guesthouse lokal (Rp100rb–Rp200rb/malam).",
+      "transport": "Kereta ekonomi/lokal dilanjutkan sewa sepeda motor patungan di kota tujuan.",
+      "destinations": [
+        "Desa Wisata Alam Pentingsari / Nglanggeran (Yogyakarta) & Penglipuran (Bali)",
+        "Dataran Tinggi Dieng (Telaga Warna & Candi Arjuna) dengan Bus/Mikrobus Lokal",
+        "Kawasan Danau Toba / Samosir atau Tawangmangu dengan Penginapan Lokal"
+      ]
+    },
+    "REC_EKOWISATA_NYAMAN": {
+      "id": "REC_EKOWISATA_NYAMAN",
+      "title": "Ekowisata & Jelajah Alam Nyaman (Glamping / Nature Escape)",
+      "description": "Menikmati keindahan alam Indonesia dengan akomodasi lebih nyaman—ideal untuk patungan bersama pasangan atau teman kuliah.",
+      "accommodation": "Glamping, kabin kayu, atau penginapan alam privat (patungan Rp250rb–Rp500rb/orang).",
+      "transport": "Kereta api eksekutif/bisnis atau sewa mobil patungan menuju kawasan pegunungan/pantai.",
+      "destinations": [
+        "Glamping & Kebun Teh Ciwidey / Ranca Upas / Lembang (Bandung)",
+        "Wisata Bahari & Snorkeling Paket Reguler (Pulau Pahawang Lampung / Karimunjawa)",
+        "Kawasan Geopark Ciletuh (Sukabumi) atau Kawah Ijen (Banyuwangi)"
+      ]
+    },
+    "REC_KULINER_HEMAT": {
+      "id": "REC_KULINER_HEMAT",
+      "title": "Wisata Kuliner Kaki Lima & Sudut Kota (Street Food Hopping)",
+      "description": "Berburu jajanan legendaris, angkringan, dan pasar malam Indonesia dengan anggaran ramah kantong mahasiswa.",
+      "accommodation": "Kapsul hotel, hostel dekat stasiun, atau menumpang di kos/rumah teman.",
+      "transport": "Bus kota (TransJakarta/TransJogja/Teman Bus), KRL, atau jalan kaki.",
+      "destinations": [
+        "Malioboro, Alun-Alun Kidul & Pasar Beringharjo (Yogyakarta)",
+        "Jalan Braga, Pasar Cisangkuy & Kawasan Lengkong (Bandung)",
+        "Pasar Lama Tangerang, Blok M & Kawasan Kuliner Glodok (Jabodetabek)"
+      ]
+    },
+    "REC_KULINER_SANTAI": {
+      "id": "REC_KULINER_SANTAI",
+      "title": "Kuliner Santai & Kafe Pelan-Pelan (Slow Food Trip)",
+      "description": "Berburu kuliner dan kafe dengan ritme pelan, minim jalan jauh, dan tetap sesuai budget mahasiswa.",
+      "accommodation": "Guesthouse atau hostel dekat pusat kuliner (sekitar Rp100rb–Rp200rb/malam).",
+      "transport": "Ojek atau taksi daring jarak dekat, TransJakarta/Teman Bus, dan jalan kaki yang pendek.",
+      "destinations": [
+        "Kafe Buku & Kedai Kopi Lokal Kawasan Dago / Setiabudi (Bandung)",
+        "Angkringan Tugu & Kafe Kotabaru (Yogyakarta)",
+        "Pasar Semawis & Kuliner Sore Hari Kota Lama (Semarang)"
+      ],
+      "supersedes": ["REC_KULINER_HEMAT"]
+    },
+    "REC_STAYCATION_KULINER": {
+      "id": "REC_STAYCATION_KULINER",
+      "title": "Staycation & Kuliner Perkotaan",
+      "description": "Liburan akhir pekan dalam kota yang fokus pada kenyamanan penginapan terjangkau, kafe tematik, dan kuliner pilihan.",
+      "accommodation": "Hotel budget-menengah (RedDoorz/Bobobox/hotel bintang 2–3) di pusat kota.",
+      "transport": "Ojek/taksi daring atau kendaraan pribadi untuk mobilitas singkat dalam kota.",
+      "destinations": [
+        "Kawasan Kemang, Senopati & M Bloc Space (Jakarta Selatan)",
+        "Distrik Kafe Dago, Ciumbuleuit & Jalan Riau (Bandung)",
+        "Area Prawirotaman & Kotabaru (Yogyakarta) atau Tunjungan (Surabaya)"
+      ]
+    },
+    "REC_CITY_TOUR_LENGKAP": {
+      "id": "REC_CITY_TOUR_LENGKAP",
+      "title": "City Tour & Eksplorasi Kuliner Lintas Kota",
+      "description": "Perjalanan multi-hari mengunjungi kota destinasi kuliner dan ruang kreatif unggulan di Indonesia.",
+      "accommodation": "Hotel strategis dekat stasiun/pusat kota atau apartemen sewa patungan.",
+      "transport": "Kereta api antarkota (Argo/Ekonomi Premium) atau travel antar-kota.",
+      "destinations": [
+        "Rute Kuliner Jawa: Jakarta – Bandung – Yogyakarta – Solo via Kereta Api",
+        "Pusat Kreatif & Wisata Kota Surabaya (Jalan Tunjungan, Kenjeran & Kuliner Rawon)",
+        "Wisata Kuliner Pesisir Semarang (Kota Lama, Simpang Lima & Bandeng/Lumpia)"
+      ]
+    },
+    "REC_EDUKASI_KOTA": {
+      "id": "REC_EDUKASI_KOTA",
+      "title": "Wisata Edukasi & Budaya Dalam Kota",
+      "description": "Kunjungan singkat hemat biaya ke museum, kawasan cagar budaya, dan ruang edukasi sejarah di kota terdekat.",
+      "accommodation": "Pulang-pergi tanpa menginap atau hotel budget dekat kawasan wisata sejarah.",
+      "transport": "KRL, TransJakarta/bus wisata gratis kota, atau kendaraan pribadi.",
+      "destinations": [
+        "Kawasan Kota Tua Jakarta (Museum Fatahillah, Museum Bank Indonesia, Pelabuhan Sunda Kelapa)",
+        "Kota Lama Semarang, Lawang Sewu & Kampung Pelangi",
+        "Museum Geologi & Gedung Sate (Bandung) atau Museum Sonobudoyo (Yogyakarta)"
+      ]
+    },
+    "REC_HERITAGE_TRIP": {
+      "id": "REC_HERITAGE_TRIP",
+      "title": "Jelajah Warisan Budaya Lintas Daerah (Cultural Heritage Trip)",
+      "description": "Perjalanan mendalam selama beberapa hari menelusuri candi, keraton, desa adat, dan tradisi Nusantara dengan biaya terjangkau.",
+      "accommodation": "Homestay sekitar kawasan candi/keraton atau guesthouse lokal.",
+      "transport": "Kereta api ekonomi/menengah dilanjutkan KRL Solo–Jogja atau sewa motor.",
+      "destinations": [
+        "Rute Candi & Keraton: Borobudur (Magelang) – Prambanan – Keraton Yogyakarta & Surakarta",
+        "Situs Kerajaan Majapahit di Trowulan (Mojokerto, Jawa Timur)",
+        "Kampung Adat Baduy Luar (Banten) atau Kampung Naga (Tasikmalaya)"
+      ]
+    },
+    "REC_RETREAT_RESOR": {
+      "id": "REC_RETREAT_RESOR",
+      "title": "Retreat & Relaksasi Resor (Wellness Escape)",
+      "description": "Liburan tenang untuk melepas penat kuliah/kerja di penginapan asri tanpa jadwal berpindah tempat yang melelahkan.",
+      "accommodation": "Vila tenang patungan, kabin pegunungan, atau penginapan dengan kolam/pemandian air panas.",
+      "transport": "Mobil pribadi, travel door-to-door, atau antar-jemput penginapan.",
+      "destinations": [
+        "Pemandian Air Panas Ciater / Sari Ater (Subang) & Garut (Jawa Barat)",
+        "Vila Tenang Kawasan Ubud / Sidemen (Bali) atau Kaliurang (Yogyakarta)",
+        "Penginapan Sejuk Kawasan Songgoriti / Batu (Malang) & Kopeng (Semarang)"
+      ]
+    },
+    "REC_SANTAI_HEMAT": {
+      "id": "REC_SANTAI_HEMAT",
+      "title": "Liburan Santai Hemat (Slow Travel & Taman Kota)",
+      "description": "Melepas penat dengan budget mahasiswa tanpa jadwal padat—menikmati taman kota, danau, atau perpustakaan/kafe tenang.",
+      "accommodation": "Guesthouse tenang, penginapan ekonomis, atau pulang-pergi harian.",
+      "transport": "Transportasi umum reguler (KRL/Trans) atau sepeda sewa.",
+      "destinations": [
+        "Kebun Raya Bogor, Situ Gunung / Situ Patenggang & Taman Kota",
+        "Perpustakaan Jakarta TIM, Hutan Kota GBK & Pantai Ancol Pagi Hari",
+        "Taman Bungkul Surabaya atau Alun-Alun Kota Bandung & Kafe Buku"
+      ]
+    }
+  },
+  "rules": [
+    { "id": "R01", "layer": 1, "name": "Uang saku terbatas berarti gaya biaya ekonomis", "if": ["S01"], "then": { "id": "F01", "type": "intermediate" } },
+    { "id": "R02", "layer": 1, "name": "Uang saku cukup berarti gaya biaya seimbang", "if": ["S02"], "then": { "id": "F02", "type": "intermediate" } },
+    { "id": "R03", "layer": 1, "name": "Uang saku longgar berarti gaya biaya premium", "if": ["S03"], "then": { "id": "F03", "type": "intermediate" } },
+    { "id": "R04", "layer": 1, "name": "Akhir pekan berarti jangkauan dekat", "if": ["S04"], "then": { "id": "F04", "type": "intermediate" } },
+    { "id": "R05", "layer": 1, "name": "Waktu 3–4 hari berarti jangkauan luas", "if": ["S05"], "then": { "id": "F05", "type": "intermediate" } },
+    { "id": "R06", "layer": 1, "name": "Waktu 5 hari atau lebih berarti jangkauan luas", "if": ["S06"], "then": { "id": "F05", "type": "intermediate" } },
+    { "id": "R07", "layer": 1, "name": "Pergi sendirian berarti rombongan mandiri", "if": ["S07"], "then": { "id": "F06", "type": "intermediate" } },
+    { "id": "R08", "layer": 1, "name": "Pergi dengan pasangan berarti rombongan privat", "if": ["S08"], "then": { "id": "F07", "type": "intermediate" } },
+    { "id": "R09", "layer": 1, "name": "Pergi dengan teman berarti rombongan sosial", "if": ["S09"], "then": { "id": "F08", "type": "intermediate" } },
+    { "id": "R10", "layer": 1, "name": "Membawa keluarga berarti rombongan keluarga", "if": ["S10"], "then": { "id": "F09", "type": "intermediate" } },
+    { "id": "R11", "layer": 1, "name": "Siap aktivitas berat berarti ritme menantang", "if": ["S15"], "then": { "id": "F10", "type": "intermediate" } },
+    { "id": "R12", "layer": 1, "name": "Hanya mau aktivitas ringan berarti ritme ringan", "if": ["S16"], "then": { "id": "F11", "type": "intermediate" } },
+    { "id": "R13", "layer": 2, "name": "Gaya biaya seimbang membuka fasilitas nyaman", "if": ["F02"], "then": { "id": "F12", "type": "intermediate" } },
+    { "id": "R14", "layer": 2, "name": "Gaya biaya premium membuka fasilitas nyaman", "if": ["F03"], "then": { "id": "F12", "type": "intermediate" } },
+    { "id": "R15", "layer": 2, "name": "Rombongan mandiri membuat rute fleksibel", "if": ["F06"], "then": { "id": "F13", "type": "intermediate" } },
+    { "id": "R16", "layer": 2, "name": "Rombongan privat membuat rute fleksibel", "if": ["F07"], "then": { "id": "F13", "type": "intermediate" } },
+    { "id": "R17", "layer": 2, "name": "Rombongan sosial membuat rute fleksibel", "if": ["F08"], "then": { "id": "F13", "type": "intermediate" } },
+    { "id": "R18", "layer": 3, "name": "Alam, biaya ekonomis, jangkauan dekat", "if": ["S11", "F01", "F04"], "then": { "id": "REC_ALAM_SINGKAT_HEMAT", "type": "recommendation" } },
+    { "id": "R19", "layer": 3, "name": "Alam, biaya ekonomis, jangkauan luas", "if": ["S11", "F01", "F05"], "then": { "id": "REC_ALAM_SANTAI_HEMAT", "type": "recommendation" } },
+    { "id": "R20", "layer": 3, "name": "Alam dengan fasilitas nyaman", "if": ["S11", "F12"], "then": { "id": "REC_EKOWISATA_NYAMAN", "type": "recommendation" } },
+    { "id": "R21", "layer": 3, "name": "Alam, rute fleksibel, ekonomis, luas, ritme menantang", "if": ["S11", "F13", "F01", "F05", "F10"], "then": { "id": "REC_BACKPACKING_ALAM", "type": "recommendation" } },
+    { "id": "R22", "layer": 3, "name": "Alam bersama keluarga", "if": ["S11", "F09"], "then": { "id": "REC_ALAM_KELUARGA", "type": "recommendation" } },
+    { "id": "R23", "layer": 3, "name": "Kuliner dengan biaya ekonomis", "if": ["S12", "F01"], "then": { "id": "REC_KULINER_HEMAT", "type": "recommendation" } },
+    { "id": "R24", "layer": 3, "name": "Kuliner, fasilitas nyaman, jangkauan dekat", "if": ["S12", "F12", "F04"], "then": { "id": "REC_STAYCATION_KULINER", "type": "recommendation" } },
+    { "id": "R25", "layer": 3, "name": "Kuliner, fasilitas nyaman, jangkauan luas", "if": ["S12", "F12", "F05"], "then": { "id": "REC_CITY_TOUR_LENGKAP", "type": "recommendation" } },
+    { "id": "R26", "layer": 3, "name": "Sejarah dan budaya, jangkauan dekat", "if": ["S13", "F04"], "then": { "id": "REC_EDUKASI_KOTA", "type": "recommendation" } },
+    { "id": "R27", "layer": 3, "name": "Sejarah dan budaya, jangkauan luas", "if": ["S13", "F05"], "then": { "id": "REC_HERITAGE_TRIP", "type": "recommendation" } },
+    { "id": "R28", "layer": 3, "name": "Menenangkan diri dengan fasilitas nyaman", "if": ["S14", "F12"], "then": { "id": "REC_RETREAT_RESOR", "type": "recommendation" } },
+    { "id": "R29", "layer": 3, "name": "Menenangkan diri dengan biaya ekonomis", "if": ["S14", "F01"], "then": { "id": "REC_SANTAI_HEMAT", "type": "recommendation" } },
+    { "id": "R30", "layer": 3, "name": "Kuliner, biaya ekonomis, ritme ringan", "if": ["S12", "F01", "F11"], "then": { "id": "REC_KULINER_SANTAI", "type": "recommendation" } }
+  ]
+}

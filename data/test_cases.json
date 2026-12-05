@@ -1,0 +1,103 @@
+[
+  {
+    "id": "TC01",
+    "name": "Pasangan jelajah alam nyaman selama 3–4 hari (dana cukup)",
+    "sebab": ["S02", "S05", "S08", "S11"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_EKOWISATA_NYAMAN"],
+      "firedRuleIds": ["R02", "R05", "R08", "R13", "R16", "R20"]
+    }
+  },
+  {
+    "id": "TC02",
+    "name": "Solo traveler petualangan alam ≥5 hari dana terbatas (supersedes)",
+    "sebab": ["S01", "S06", "S07", "S11", "S15"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_BACKPACKING_ALAM"],
+      "firedRuleIds": ["R01", "R06", "R07", "R11", "R15", "R19", "R21"]
+    }
+  },
+  {
+    "id": "TC03",
+    "name": "Keluarga wisata alam akhir pekan aktivitas ringan (supersedes)",
+    "sebab": ["S02", "S04", "S10", "S11", "S16"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_ALAM_KELUARGA"],
+      "firedRuleIds": ["R02", "R04", "R10", "R12", "R13", "R22", "R20"]
+    }
+  },
+  {
+    "id": "TC04",
+    "name": "Grup teman wisata kuliner kota akhir pekan dana terbatas",
+    "sebab": ["S01", "S04", "S09", "S12"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_KULINER_HEMAT"],
+      "firedRuleIds": ["R01", "R04", "R09", "R17", "R23"]
+    }
+  },
+  {
+    "id": "TC05",
+    "name": "Pasangan staycation kuliner akhir pekan dana longgar",
+    "sebab": ["S03", "S04", "S08", "S12"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_STAYCATION_KULINER"],
+      "firedRuleIds": ["R03", "R04", "R08", "R14", "R16", "R24"]
+    }
+  },
+  {
+    "id": "TC06",
+    "name": "Solo traveler jelajah sejarah budaya ≥5 hari dana cukup",
+    "sebab": ["S02", "S06", "S07", "S13"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_HERITAGE_TRIP"],
+      "firedRuleIds": ["R02", "R06", "R07", "R13", "R15", "R27"]
+    }
+  },
+  {
+    "id": "TC07",
+    "name": "Multi-rekomendasi: Grup teman minat sejarah + relaksasi 3–4 hari dana terbatas",
+    "sebab": ["S01", "S05", "S09", "S13", "S14"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_HERITAGE_TRIP", "REC_SANTAI_HEMAT"],
+      "firedRuleIds": ["R01", "R05", "R09", "R17", "R27", "R29"]
+    }
+  },
+  {
+    "id": "TC08",
+    "name": "Solo kuliner santai ritme ringan dana terbatas (supersedes)",
+    "sebab": ["S01", "S04", "S07", "S12", "S16"],
+    "expected": {
+      "status": "ok",
+      "recommendationIds": ["REC_KULINER_SANTAI"],
+      "firedRuleIds": ["R01", "R04", "R07", "R12", "R15", "R23", "R30"]
+    }
+  },
+  {
+    "id": "TC09",
+    "name": "Informasi belum cukup: hanya memilih satu minat (S11)",
+    "sebab": ["S11"],
+    "expected": {
+      "status": "insufficient",
+      "recommendationIds": [],
+      "firedRuleIds": [],
+      "missingGroupKeys": ["dana", "waktu", "teman"]
+    }
+  },
+  {
+    "id": "TC10",
+    "name": "Pilihan bertentangan: membawa keluarga (S10) dengan aktivitas berat (S15)",
+    "sebab": ["S01", "S04", "S10", "S11", "S15"],
+    "expected": {
+      "status": "conflict",
+      "recommendationIds": [],
+      "firedRuleIds": []
+    }
+  }
+]
